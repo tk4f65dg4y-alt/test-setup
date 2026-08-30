@@ -3,39 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>test-setup</title>
+  <title>Four in a Row</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <main class="wrap">
     <section class="hero">
-      <span class="badge">Live on Railway</span>
-      <h1>test-setup</h1>
-      <p class="lede">A small site, shipped fast. Deployed straight from GitHub to Railway.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/tk4f65dg4y-alt/test-setup" target="_blank" rel="noopener">View source</a>
-        <a class="btn" href="#about">Learn more</a>
-      </div>
+      <span class="badge">Four in a Row</span>
+      <h1>Connect&nbsp;Four</h1>
+      <p class="lede">Drop your discs, line up four in a row — horizontally, vertically, or diagonally — before your opponent does.</p>
     </section>
 
-    <section id="about" class="cards">
-      <div class="card">
-        <h2>Fast</h2>
-        <p>Static assets served by a minimal Node/Express server — no build step to wait on.</p>
+    <section class="game">
+      <div class="game-bar">
+        <div class="mode-toggle" role="group" aria-label="Game mode">
+          <button class="mode-btn active" data-mode="pvp" type="button">2 Players</button>
+          <button class="mode-btn" data-mode="ai" type="button">Vs Computer</button>
+        </div>
+        <button class="btn" id="reset-btn" type="button">New Game</button>
       </div>
-      <div class="card">
-        <h2>Simple</h2>
-        <p>One repo, one branch, one push. Railway builds and deploys automatically.</p>
-      </div>
-      <div class="card">
-        <h2>Yours</h2>
-        <p>Edit <code>public/index.html</code> and push — the next deploy picks it up.</p>
-      </div>
+
+      <p class="status" id="status" aria-live="polite">Red's turn</p>
+
+      <div class="board" id="board" aria-label="Connect Four board"></div>
     </section>
 
     <footer>
       <p>Built with Claude Code &middot; deployed on Railway</p>
     </footer>
   </main>
+
+  <script src="/script.js"></script>
 </body>
 </html>
